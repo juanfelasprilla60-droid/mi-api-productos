@@ -1,0 +1,237 @@
+{
+  "info": {
+    "_postman_id": "7f3c1a20-6b45-4d19-9a2e-1c6f0a8d3b11",
+    "name": "Mi API de Productos - JSON / SQLite / MySQL",
+    "description": "Colección con las 14 pruebas de la guía. Los endpoints son idénticos en los tres momentos (JSON, SQLite y MySQL). Antes de ejecutar: copiar .env.example a .env, npm install y npm start. Variables: baseUrl (http://localhost:3000) y productoId (se rellena sola al crear el primer producto).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Listar productos (200 [])",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/productos",
+        "description": "Devuelve 200 con un array (vacío si no hay productos)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('GET /api/productos responde 200', function () { pm.response.to.have.status(200); });", "pm.test('La respuesta es un array', function () { pm.expect(pm.response.json()).to.be.an('array'); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Crear Laptop HP (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Laptop HP\",\n  \"precio\": 2500000,\n  \"stock\": 10\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/productos",
+        "description": "Guarda el id devuelto en la variable productoId para reutilizarlo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('POST responde 201', function () { pm.response.to.have.status(201); });", "var body = pm.response.json();", "pm.collectionVariables.set('productoId', body.id);", "pm.test('El producto tiene id, nombre y precio', function () { pm.expect(body).to.have.property('id'); pm.expect(body.nombre).to.eql('Laptop HP'); pm.expect(body.precio).to.eql(2500000); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Crear Mouse Logitech (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Mouse Logitech\",\n  \"precio\": 85000,\n  \"stock\": 25\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('POST responde 201', function () { pm.response.to.have.status(201); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Listar los 2 productos (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/productos" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('GET responde 200', function () { pm.response.to.have.status(200); });", "pm.test('Hay al menos 2 productos', function () { pm.expect(pm.response.json().length).to.be.at.least(2); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Obtener uno por ID (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/productos/{{productoId}}" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('GET por id responde 200', function () { pm.response.to.have.status(200); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Obtener ID inexistente (404)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/productos/999999999" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('GET inexistente responde 404', function () { pm.response.to.have.status(404); });", "pm.test('Mensaje de error', function () { pm.expect(pm.response.json().error).to.eql('Producto no encontrado'); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Actualizar producto (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Laptop HP actualizada\",\n  \"precio\": 2300000,\n  \"stock\": 8\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/productos/{{productoId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('PUT responde 200', function () { pm.response.to.have.status(200); });", "pm.test('Nombre actualizado', function () { pm.expect(pm.response.json().nombre).to.eql('Laptop HP actualizada'); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Actualizar ID inexistente (404)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Inexistente\",\n  \"precio\": 1\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/productos/999999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('PUT inexistente responde 404', function () { pm.response.to.have.status(404); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Eliminar producto (204)",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/productos/{{productoId}}" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('DELETE responde 204', function () { pm.response.to.have.status(204); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Eliminar repetido (404)",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/productos/{{productoId}}" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('DELETE repetido responde 404', function () { pm.response.to.have.status(404); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. POST sin nombre (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"precio\": 500000\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('POST inválido responde 400', function () { pm.response.to.have.status(400); });", "pm.test('Mensaje de validación', function () { pm.expect(pm.response.json().error).to.eql('nombre y precio son obligatorios'); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. POST con array (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "[]", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('POST array responde 400', function () { pm.response.to.have.status(400); });", "pm.test('Mensaje de error', function () { pm.expect(pm.response.json().error).to.eql('Se esperaba un objeto con nombre y precio'); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. POST con text/plain (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "text/plain" }],
+        "body": { "mode": "raw", "raw": "nombre=Laptop", "options": { "raw": { "language": "text" } } },
+        "url": "{{baseUrl}}/api/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('POST text/plain responde 400', function () { pm.response.to.have.status(400); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. Listado final (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/productos" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('GET final responde 200', function () { pm.response.to.have.status(200); });", "pm.test('Solo queda Mouse Logitech', function () { var data = pm.response.json(); pm.expect(data.length).to.eql(1); pm.expect(data[0].nombre).to.eql('Mouse Logitech'); });"],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "productoId", "value": "", "type": "string" }
+  ]
+}
