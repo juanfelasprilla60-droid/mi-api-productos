@@ -57,7 +57,7 @@ Solo hay que tocar **dos archivos**: `src/controllers/productoController.js` y `
 
 > **Regla de oro:** deja **una sola línea descomentada** en cada archivo y comenta las otras dos.
 
-Por defecto está activo el **Momento 3 (MySQL)**.
+Por defecto está activo el **Momento 1 (JSON)**: no necesita MySQL ni SQLite para arrancar.
 
 ### Momento 1 — JSON
 
@@ -97,7 +97,7 @@ require('./src/config/sqliteDb');
 
 El `require` de SQLite ya crea `data/productos.db` y la tabla; no hace falta llamar nada más.
 
-### Momento 3 — MySQL (activo por defecto)
+### Momento 3 — MySQL
 
 En `src/controllers/productoController.js`:
 

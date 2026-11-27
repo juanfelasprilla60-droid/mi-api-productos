@@ -2,7 +2,7 @@
 
 **Repositorio:** https://github.com/juanfelasprilla60-droid/mi-api-productos  
 **Tema:** De archivos JSON a MySQL con Node.js (tres momentos sobre la misma API).  
-**Estado:** funcional; por defecto está activo el Momento 3 (MySQL).
+**Estado:** funcional; por defecto está activo el Momento 1 (JSON), sin depender de MySQL.
 
 ## Requisitos
 
@@ -13,8 +13,9 @@
 
 ```bash
 npm install
-Copy-Item .env.example .env        # ajusta DB_PORT y DB_PASSWORD a tu entorno
 npm start                           # o npm run dev con nodemon
+# Solo para el Momento 3 (MySQL):
+# Copy-Item .env.example .env        # ajusta DB_PORT y DB_PASSWORD a tu entorno
 ```
 
 Servidor: `http://localhost:3000`. Si el puerto está ocupado:
@@ -29,9 +30,9 @@ Solo se descomentan dos líneas (detalles y ejemplos en `README.md`):
 
 | Momento | Persistencia | Archivos a activar |
 |---|---|---|
-| 1 | `data/productos.json` | `productoModelJson` + `src/config/jsonDb.js` |
+| 1 (por defecto) | `data/productos.json` | `productoModelJson` + `src/config/jsonDb.js` |
 | 2 | `data/productos.db` (SQLite) | `productoModelSqlite` + `src/config/sqliteDb.js` |
-| 3 (por defecto) | MySQL | `productoModelMysql` + `src/config/mysqlDb.js` |
+| 3 | MySQL | `productoModelMysql` + `src/config/mysqlDb.js` |
 
 Las rutas y el controlador son idénticos en los tres casos; `start()` usa `typeof` para
 llamar únicamente al inicializador importado.
