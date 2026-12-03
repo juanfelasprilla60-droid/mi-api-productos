@@ -2,6 +2,13 @@
 
 Un solo proyecto con todos los archivos dentro de `src/`, tal como muestra la guía. El controlador y las rutas son los mismos en los tres momentos; solo cambia la importación del modelo y la inicialización de la base de datos.
 
+## Documentación
+
+| Archivo | Contenido |
+|---|---|
+| `API.md` | Endpoints, cuerpos, respuestas, errores y modos JSON/SQLite/MySQL |
+| `VERIFICACION.md` | Resultados de Newman (14 peticiones), sintaxis y checklist de la rúbrica |
+
 ## Estructura
 
 ```
