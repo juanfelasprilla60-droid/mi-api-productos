@@ -9,6 +9,36 @@ Un solo proyecto con todos los archivos dentro de `src/`, tal como muestra la gu
 | `API.md` | Endpoints, cuerpos, respuestas, errores y modos JSON/SQLite/MySQL |
 | `VERIFICACION.md` | Resultados de Newman (14 peticiones), sintaxis y checklist de la rúbrica |
 
+## 🚀 Revisión rápida para el instructor
+
+**Requisitos:** Node.js 18+. El modo por defecto (JSON) no necesita MySQL ni SQLite.
+
+```bash
+npm install
+npm start
+```
+
+Servidor: [http://localhost:3000/api/productos](http://localhost:3000/api/productos)
+
+| Recurso | Enlace |
+|---|---|
+| Documentación de API | [API.md](API.md) |
+| Evidencia de verificación | [VERIFICACION.md](VERIFICACION.md) |
+| Guía del instructor | [GUIA-INSTRUCTOR.md](GUIA-INSTRUCTOR.md) |
+| Colección Postman (14 peticiones) | [postman/Mi-API-Productos.postman_collection.json](postman/Mi-API-Productos.postman_collection.json) |
+
+**Importar en Postman:** `Import → Link` y pega esta URL:
+
+```text
+https://raw.githubusercontent.com/juanfelasprilla60-droid/mi-api-productos/main/postman/Mi-API-Productos.postman_collection.json
+```
+
+La variable `baseUrl` ya viene en `http://localhost:3000`. Abre la colección y pulsa
+**Run**: deben pasar **14 peticiones / 22 aserciones / 0 fallos**.
+
+> Si el puerto 3000 está ocupado, detén el otro proceso o cambia `PORT`.
+> Para usar SQLite o MySQL sigue la sección **Cambiar de momento**.
+
 ## Estructura
 
 ```
